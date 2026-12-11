@@ -1,0 +1,10 @@
+# Installed inside the image; host copies would overwrite them.
+**/node_modules
+**/dist
+**/.next
+**/storybook-static
+# Saved recipes live in the Docker volume, never in the image.
+backend/data
+.git
+.superpowers
+.remember

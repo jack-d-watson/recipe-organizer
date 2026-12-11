@@ -8,3 +8,5 @@ dist/
 coverage/
 storybook-static/
 *.code-workspace
+backend/data/
+*.tsbuildinfo
