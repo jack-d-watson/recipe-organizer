@@ -1,4 +1,5 @@
-import { Box, Container, Heading, SimpleGrid, Text, VStack } from '@chakra-ui/react';
+import NextLink from 'next/link';
+import { Box, Button, Container, Heading, SimpleGrid, Text, VStack } from '@chakra-ui/react';
 
 export default function Home() {
   return (
@@ -11,6 +12,11 @@ export default function Home() {
           </Text>
         </Container>
       </Box>
+      <Container maxW="container.lg" py={6}>
+        <Button as={NextLink} href="/import" size="lg" colorScheme="teal">
+          Import a recipe
+        </Button>
+      </Container>
     </Box>
   );
 }

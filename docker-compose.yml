@@ -9,14 +9,22 @@ services:
       - '4000:4000'
     environment:
       - PORT=4000
+    volumes:
+      - recipe-data:/app/backend/data
 
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
+      args:
+        BACKEND_URL: http://backend:4000
     ports:
       - '3000:3000'
     environment:
       - NODE_ENV=production
+      - BACKEND_URL=http://backend:4000
     depends_on:
       - backend
+
+volumes:
+  recipe-data: {}

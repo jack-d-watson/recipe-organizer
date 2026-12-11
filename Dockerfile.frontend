@@ -1,5 +1,5 @@
 FROM node:20-alpine AS base
-RUN npm install -g pnpm
+RUN npm install -g pnpm@9
 
 WORKDIR /app
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml* ./
@@ -8,6 +8,12 @@ COPY frontend/package.json ./frontend/
 RUN pnpm install --filter frontend --frozen-lockfile
 
 COPY frontend/ ./frontend/
+# The frontend imports the recipe types (type-only) from the backend.
+COPY backend/src/recipe/types.ts ./backend/src/recipe/types.ts
+
+# Next.js reads rewrites at build time, so the backend address is needed here.
+ARG BACKEND_URL=http://backend:4000
+ENV BACKEND_URL=$BACKEND_URL
 
 WORKDIR /app/frontend
 RUN pnpm build

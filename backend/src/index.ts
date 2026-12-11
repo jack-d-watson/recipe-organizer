@@ -1,19 +1,10 @@
-import express from 'express';
-import cors from 'cors';
+import path from 'path';
+import { createApp } from './app';
+import { fetchPage } from './import/fetchPage';
 
-const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = Number(process.env.PORT) || 4000;
+const DATA_DIR = process.env.DATA_DIR || path.resolve(__dirname, '../data');
 
-app.use(cors());
-app.use(express.json());
-
-app.get('/health', (_req, res) => {
-  res.json({ status: 'ok' });
+createApp({ dataDir: DATA_DIR, fetchPage }).listen(PORT, () => {
+  console.log(`Backend listening on port ${PORT}`);
 });
-
-// app.get('/api/', (_req, res) => {
-//   res.json("Hello World");
-// });
-
-
-export default app;
